@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.3"]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+
+      - name: PHP syntax check
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Install coding standards
+        if: matrix.php == '8.3'
+        run: composer install --no-interaction --no-progress
+
+      - name: WordPress Coding Standards
+        if: matrix.php == '8.3'
+        run: composer lint
+
+      - name: Build zip
+        if: matrix.php == '8.3'
+        run: php bin/build-zip.php
+
+      - name: Upload zip
+        if: matrix.php == '8.3'
+        uses: actions/upload-artifact@v4
+        with:
+          name: espa-banner-zip
+          path: dist/*.zip

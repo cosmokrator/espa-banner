@@ -1,0 +1,183 @@
+/**
+ * ESPA Banner - settings page styles.
+ */
+
+.espa-banner-admin__layout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.espa-banner-admin__main {
+	flex: 1 1 600px;
+	min-width: 0;
+}
+
+.espa-banner-admin__sidebar {
+	flex: 0 1 280px;
+	margin-top: 16px;
+}
+
+.espa-banner-admin__card {
+	padding: 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.espa-banner-admin__card h2 {
+	margin-top: 0;
+}
+
+/* Banner list */
+
+.espa-banner-admin__banners {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 900px;
+}
+
+.espa-banner-admin__banner {
+	margin: 0;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.espa-banner-admin__legend {
+	padding: 0 4px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.espa-banner-admin__row {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	gap: 8px 16px;
+	align-items: start;
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+}
+
+.espa-banner-admin__row[hidden] {
+	display: none;
+}
+
+/* Nested fieldset: show the legend like the other labels. */
+.espa-banner-admin__link-type > legend {
+	float: left;
+	width: 180px;
+	margin-right: 16px;
+	padding: 0;
+}
+
+.espa-banner-admin__link-type {
+	display: block;
+}
+
+.espa-banner-admin__link-type > div {
+	margin-left: 196px;
+}
+
+.espa-banner-admin__label {
+	font-weight: 600;
+	padding-top: 4px;
+}
+
+.espa-banner-admin__media .button,
+.espa-banner-admin__media .button-link {
+	margin: 0 8px 8px 0;
+	vertical-align: middle;
+}
+
+.espa-banner-admin__preview img {
+	display: block;
+	max-width: 240px;
+	height: auto;
+	margin-bottom: 8px;
+	border: 1px solid #dcdcde;
+}
+
+.espa-banner-admin__empty,
+.espa-banner-admin__file-name {
+	margin: 4px 0 8px;
+}
+
+.espa-banner-admin__file-name {
+	word-break: break-all;
+}
+
+.espa-banner-admin__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.espa-banner-admin__actions .button-link-delete {
+	margin-left: auto;
+}
+
+/* Donate button: dark text on the Ko-fi blue (contrast 6.3:1). */
+.espa-banner-admin__coffee {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 40px;
+	padding: 8px 16px;
+	color: #1d2327;
+	font-weight: 600;
+	text-decoration: none;
+	background: #72a4f2;
+	border-radius: 8px;
+}
+
+.espa-banner-admin__coffee:hover,
+.espa-banner-admin__coffee:active {
+	color: #1d2327;
+	background: #8ab4f5;
+}
+
+.espa-banner-admin__coffee:focus {
+	color: #1d2327;
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.espa-banner-admin__coffee img {
+	display: block;
+	flex: none;
+}
+
+@media (max-width: 782px) {
+	.espa-banner-admin__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.espa-banner-admin__link-type > legend {
+		float: none;
+		width: auto;
+		margin: 0 0 8px;
+	}
+
+	.espa-banner-admin__link-type > div {
+		margin-left: 0;
+	}
+
+	.espa-banner-admin__sidebar {
+		flex-basis: 100%;
+	}
+}
+
+@media (forced-colors: active) {
+	.espa-banner-admin__coffee {
+		border: 1px solid ButtonText;
+	}
+}

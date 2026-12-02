@@ -1,0 +1,266 @@
+/**
+ * ESPA Banner - front-end styles.
+ */
+
+.espa-banner,
+.espa-banner *,
+.espa-banner *::before,
+.espa-banner *::after {
+	box-sizing: border-box;
+}
+
+.espa-banner__list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.espa-banner__item {
+	margin: 0;
+	padding: 0;
+}
+
+.espa-banner__item::before,
+.espa-banner__item::marker {
+	content: none;
+}
+
+.espa-banner__link {
+	display: block;
+	border-radius: 2px;
+}
+
+.espa-banner__image {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	margin: 0;
+	border: 0;
+}
+
+.espa-banner__link:focus {
+	outline: 3px solid #1d2327;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 8px #fff; /* White halo keeps the focus ring visible on dark backgrounds. */
+}
+
+.espa-banner__link:focus:not(:focus-visible) {
+	outline: none;
+	box-shadow: none;
+}
+
+/* Text for screen readers only. */
+.espa-banner__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Floating banner */
+
+.espa-banner--floating {
+	--espa-banner-gap: 5px;
+	--espa-banner-padding: 5px;
+	--espa-banner-close-space: 0px;
+	--espa-banner-top-offset: var(--espa-banner-offset, 0px);
+
+	position: fixed;
+	/* Below cookie consent banners (e.g. Complianz uses 9998 and above). Set in Settings > ESPA Banner. */
+	z-index: var(--espa-banner-z-index, 9990);
+	max-width: min(var(--espa-banner-max-width, 300px), calc(100vw - 2 * var(--espa-banner-offset, 0px)));
+	padding: var(--espa-banner-padding);
+	color: #1d2327;
+	background: #fff;
+}
+
+.espa-banner--floating[hidden] {
+	display: none !important;
+}
+
+/* Room for the close button, which sits outside the white box. */
+.espa-banner--dismissible {
+	--espa-banner-close-space: 30px;
+}
+
+/* Every image shrinks so the whole stack fits in the viewport without scrolling. */
+.espa-banner--floating .espa-banner__image {
+	max-height: calc((100vh - 2 * var(--espa-banner-offset, 0px) - 2 * var(--espa-banner-padding) - var(--espa-banner-close-space) - (var(--espa-banner-count, 1) - 1) * var(--espa-banner-gap)) / var(--espa-banner-count, 1));
+	object-fit: contain;
+}
+
+@supports (height: 100dvh) {
+	.espa-banner--floating .espa-banner__image {
+		max-height: calc((100dvh - 2 * var(--espa-banner-offset, 0px) - 2 * var(--espa-banner-padding) - var(--espa-banner-close-space) - (var(--espa-banner-count, 1) - 1) * var(--espa-banner-gap)) / var(--espa-banner-count, 1));
+	}
+}
+
+.admin-bar .espa-banner--floating {
+	--espa-banner-top-offset: calc(var(--espa-banner-offset, 0px) + var(--wp-admin--admin-bar--height, 32px));
+}
+
+.espa-banner--top-left,
+.espa-banner--top-center,
+.espa-banner--top-right {
+	top: var(--espa-banner-top-offset);
+}
+
+.espa-banner--bottom-left,
+.espa-banner--bottom-center,
+.espa-banner--bottom-right {
+	bottom: var(--espa-banner-offset, 0px);
+}
+
+.espa-banner--top-left,
+.espa-banner--center-left,
+.espa-banner--bottom-left {
+	left: var(--espa-banner-offset, 0px);
+}
+
+.espa-banner--top-right,
+.espa-banner--center-right,
+.espa-banner--bottom-right {
+	right: var(--espa-banner-offset, 0px);
+}
+
+.espa-banner--top-center,
+.espa-banner--bottom-center {
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.espa-banner--center-left,
+.espa-banner--center-right {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+/*
+ * Close button: a plain "X" just above the box, 10px from its right edge.
+ * The clickable area is 28x28 px (WCAG 2.5.8) and the X has a white outline,
+ * so it stays visible on light and dark pages (WCAG 1.4.11).
+ */
+.espa-banner__close {
+	position: absolute;
+	right: 10px;
+	bottom: calc(100% + 2px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	color: #000;
+	background: transparent;
+	border: 0;
+	border-radius: 2px;
+	box-shadow: none;
+	cursor: pointer;
+	font: inherit;
+	line-height: 1;
+}
+
+/* At the top of the screen the button goes under the box, so it stays on screen. */
+.espa-banner--top-left .espa-banner__close,
+.espa-banner--top-center .espa-banner__close,
+.espa-banner--top-right .espa-banner__close {
+	top: calc(100% + 2px);
+	bottom: auto;
+}
+
+.espa-banner__close:hover {
+	color: #000;
+	background: rgba(255, 255, 255, 0.85);
+}
+
+.espa-banner__close-halo {
+	stroke: #fff;
+}
+
+.espa-banner__close-mark {
+	stroke: currentColor;
+}
+
+.espa-banner__close:focus {
+	outline: 3px solid #1d2327;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 8px #fff;
+}
+
+.espa-banner__close:focus:not(:focus-visible) {
+	outline: none;
+	box-shadow: none;
+}
+
+.espa-banner__close svg {
+	display: block;
+	width: 15px;
+	height: 15px;
+	pointer-events: none;
+}
+
+@media (max-width: 600px) {
+	.espa-banner--floating {
+		max-width: min(var(--espa-banner-max-width-mobile, 160px), calc(100vw - 2 * var(--espa-banner-offset, 0px)));
+	}
+}
+
+@media (max-width: 782px) {
+	.admin-bar .espa-banner--floating {
+		--espa-banner-top-offset: calc(var(--espa-banner-offset, 0px) + var(--wp-admin--admin-bar--height, 46px));
+	}
+}
+
+/* Below 600px the admin bar scrolls with the page. */
+@media (max-width: 600px) {
+	.admin-bar .espa-banner--floating {
+		--espa-banner-top-offset: var(--espa-banner-offset, 0px);
+	}
+}
+
+/* Windows high contrast and other forced color modes. */
+@media (forced-colors: active) {
+	.espa-banner--floating {
+		border: 1px solid CanvasText;
+	}
+
+	.espa-banner__close-halo {
+		stroke: Canvas;
+	}
+
+	.espa-banner__close-mark {
+		stroke: ButtonText;
+	}
+
+	.espa-banner__close:focus,
+	.espa-banner__link:focus {
+		outline-color: Highlight;
+	}
+}
+
+@media print {
+	.espa-banner--floating {
+		display: none !important;
+	}
+}
+
+/* Inline banners ([espa_banner] shortcode) */
+
+.espa-banner--inline {
+	margin: 1em 0;
+}
+
+.espa-banner--inline .espa-banner__image {
+	max-width: min(100%, var(--espa-banner-max-width, 300px));
+}

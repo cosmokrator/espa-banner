@@ -1,0 +1,80 @@
+# ESPA Banner
+
+Show the mandatory **ESPA / EU co-financing banners** on a WordPress site — accessible (WCAG 2.2 AA), multilingual (WPML, Polylang) and linked to files from the Media Library.
+
+[![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](LICENSE)
+![WordPress 6.2+](https://img.shields.io/badge/WordPress-6.2%2B-21759b.svg)
+![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)
+
+Businesses funded by ESPA (ΕΣΠΑ, the Greek Partnership Agreement for EU funds) must display the programme's publicity banner on their website, usually linked to a PDF that describes the funded project. This plugin adds it as a small floating box, without code and without other plugins.
+
+> 🇬🇷 Πρόσθετο WordPress που εμφανίζει τα υποχρεωτικά banner ΕΣΠΑ στην ιστοσελίδα σας: πολλά banner μαζί, σύνδεσμος σε αρχείο από τη Βιβλιοθήκη πολυμέσων ή σε URL, προσβασιμότητα WCAG 2.2 AA και υποστήριξη WPML / Polylang. Περιλαμβάνει ελληνική μετάφραση.
+
+## Features
+
+- **Multiple banners**, stacked vertically in the order you choose.
+- **Link per banner**: a file from the Media Library (e.g. the project PDF) or any URL.
+- **8 positions**: corners, middle left/right, top/bottom center.
+- **Cookie banner friendly**: default z-index 9990 keeps it below consent banners such as Complianz (configurable).
+- **WCAG 2.2 AA**: required alternative text, keyboard-operable close button (also <kbd>Esc</kbd>), visible focus, 24×24 px minimum target, file type/size and "opens in a new tab" announced to screen readers, forced-colors support, reflow at 320 px, and scroll padding so the banner never hides the focused element.
+- **Mobile**: separate maximum width for phones; the whole stack always fits in the viewport.
+- **Multilingual**: translation ready (Greek included); WPML and Polylang — per-language banners and translatable alt text / URLs.
+- **Cache friendly & cookie free**: the "closed" state lives in `sessionStorage` / `localStorage`.
+- **Shortcode** `[espa_banner]` to show the banners inside content.
+- **Lightweight**: vanilla JS, assets load only where the banner is shown, no external requests.
+
+## Installation
+
+**From WordPress.org** (once published): *Plugins → Add New* → search for "ESPA Banner".
+
+**From GitHub**: download `espa-banner-x.y.z.zip` from the [latest release](https://github.com/cosmokrator/espa-banner/releases/latest) and upload it in *Plugins → Add New → Upload Plugin*.
+
+Then go to **Settings → ESPA Banner**.
+
+### Upgrading from 0.1
+
+Version 0.1 needed Redux Framework. Version 1.0 does not: upload the new zip over the old plugin and the old image, link and position are imported automatically. You can then deactivate Redux if nothing else uses it.
+
+## For developers
+
+### Filter
+
+```php
+// Hide the floating banner on the checkout page.
+add_filter( 'espa_banner_show_floating', function ( $show, $settings ) {
+	return $show && ! is_page( 'checkout' );
+}, 10, 2 );
+```
+
+### Coding standards
+
+```bash
+composer install
+composer lint        # PHP_CodeSniffer with WordPress Coding Standards
+```
+
+### Building a release zip
+
+```bash
+php bin/build-zip.php   # creates dist/espa-banner-<version>.zip
+```
+
+The zip contains only the files WordPress needs (see `.distignore`).
+
+### Publishing a release
+
+1. Update the version in `espa-banner.php` (header and `ESPA_BANNER_VERSION`) and `Stable tag` in `readme.txt`, and add a changelog entry.
+2. Commit, then tag and push: `git tag v1.0.1 && git push origin v1.0.1`.
+3. The **Release** workflow builds the zip and attaches it to a new GitHub release.
+
+### Translations
+
+Source strings are in English. `languages/espa-banner.pot` is the template and `languages/espa-banner-el.po/.mo` the Greek translation. Once the plugin is on WordPress.org, translations can also be contributed at translate.wordpress.org.
+
+## Support the project
+
+ESPA Banner is free and open source. If it saves you time, you can [buy me a coffee ☕](https://ko-fi.com/i2i6ud3o).
+
+## License
+
+[GPL-2.0-or-later](LICENSE) © Sotirios Boutris

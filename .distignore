@@ -1,0 +1,19 @@
+# Files and folders left out of the plugin zip (bin/build-zip.php).
+.git
+.github
+.wordpress-org
+.gitignore
+.gitattributes
+.distignore
+.editorconfig
+bin
+dist
+vendor
+node_modules
+composer.json
+composer.lock
+phpcs.xml
+phpcs.xml.dist
+README.md
+.DS_Store
+Thumbs.db
