@@ -83,8 +83,10 @@ Yes, with the `espa_banner_show_floating` filter:
 
 == Screenshots ==
 
-1. The settings page with two banners.
-2. The floating banner on the website.
+1. Settings > ESPA Banner: add banners, write their alternative text and link each one to a Media Library file or a web address.
+2. Display settings: position, distance from the edge, maximum width on desktop and phones, layer order, and closing options.
+3. The floating banner on a website, with its close button.
+4. The banner on a phone.
 
 == Changelog ==
 
