@@ -64,8 +64,26 @@ The zip contains only the files WordPress needs (see `.distignore`).
 ### Publishing a release
 
 1. Update the version in `banner-for-espa.php` (header and `ESPA_BANNER_VERSION`) and `Stable tag` in `readme.txt`, and add a changelog entry.
-2. Commit, then tag and push: `git tag v1.0.1 && git push origin v1.0.1`.
-3. The **Release** workflow builds the zip and attaches it to a new GitHub release.
+2. Commit, then tag and push in one go: `git tag v1.0.2 && git push origin main v1.0.2`.
+3. The **Release** workflow builds the zip, attaches it to a new GitHub release and deploys the same files to WordPress.org (trunk, `tags/<version>` and the listing assets).
+
+The workflow stops if the tag, the plugin header, `ESPA_BANNER_VERSION` and `Stable tag` don't all match.
+
+### Deploying to WordPress.org
+
+Deployment uses [10up/action-wordpress-plugin-deploy](https://github.com/10up/action-wordpress-plugin-deploy) and [10up/action-wordpress-plugin-asset-update](https://github.com/10up/action-wordpress-plugin-asset-update). Both only run once these two repository secrets exist (GitHub → **Settings → Secrets and variables → Actions → New repository secret**):
+
+| Secret | Value |
+|---|---|
+| `SVN_USERNAME` | The WordPress.org username that owns the plugin (`perfectpixel`). |
+| `SVN_PASSWORD` | The **SVN password** from WordPress.org → *Edit Profile → Account & Security → SVN Credentials*. It is not the login password. |
+
+Add them only after the plugin is approved, because the SVN repository doesn't exist before that.
+
+- **New version:** push a `v*` tag (see above).
+- **Readme or listing images only:** push the change to `main`. The **WordPress.org readme and assets** workflow updates `readme.txt` and `.wordpress-org/` on WordPress.org without a new release. It can also be run by hand from the Actions tab.
+
+`.wordpress-org/` holds the icon, banners and screenshots; files ending in `-el` are shown on the Greek WordPress.org.
 
 ### Translations
 

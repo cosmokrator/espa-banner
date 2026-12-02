@@ -1,0 +1,47 @@
+name: WordPress.org readme and assets
+
+# When readme.txt or the listing images in .wordpress-org/ change on main,
+# update them on WordPress.org without releasing a new version.
+#
+# Runs only when the repository secrets SVN_USERNAME and SVN_PASSWORD exist
+# (add them once the plugin is approved on WordPress.org, see README.md).
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "readme.txt"
+      - ".wordpress-org/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    env:
+      HAS_SVN: ${{ secrets.SVN_USERNAME != '' && secrets.SVN_PASSWORD != '' }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Update readme and assets on WordPress.org
+        if: ${{ env.HAS_SVN == 'true' }}
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: banner-for-espa
+          ASSETS_DIR: .wordpress-org
+          README_NAME: readme.txt
+          # Only readme.txt and the assets are updated, never plugin code.
+          IGNORE_OTHER_FILES: true
+
+      - name: WordPress.org update skipped
+        if: ${{ env.HAS_SVN != 'true' }}
+        run: echo "::notice::SVN_USERNAME / SVN_PASSWORD secrets are not set, so nothing was sent to WordPress.org."

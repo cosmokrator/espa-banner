@@ -1,6 +1,12 @@
 name: Release
 
-# Push a tag like v1.0.0 to build the plugin zip and publish a GitHub release.
+# Push a tag like v1.0.2 to:
+#   1. build the plugin zip,
+#   2. publish a GitHub release with the zip attached,
+#   3. deploy the same files to the WordPress.org plugin SVN (trunk, tags/<version>, assets).
+#
+# Step 3 runs only when the repository secrets SVN_USERNAME and SVN_PASSWORD exist.
+# Add them once the plugin is approved on WordPress.org (see README.md).
 on:
   push:
     tags:
@@ -9,9 +15,19 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  SLUG: banner-for-espa
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      # "true" only when both WordPress.org SVN secrets are set.
+      HAS_SVN: ${{ secrets.SVN_USERNAME != '' && secrets.SVN_PASSWORD != '' }}
     steps:
       - name: Check out
         uses: actions/checkout@v4
@@ -23,19 +39,43 @@ jobs:
           extensions: zip
           tools: none
 
-      - name: Check that the tag matches the plugin version
+      - name: Read and check the plugin version
+        id: version
         run: |
-          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' banner-for-espa.php | awk '{print $NF}')
+          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' "${SLUG}.php" | awk '{print $NF}')
           if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
             echo "Tag ${GITHUB_REF_NAME} does not match plugin version ${VERSION}" >&2
             exit 1
           fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
+      # Also checks that readme.txt "Stable tag" and ESPA_BANNER_VERSION match.
       - name: Build zip
         run: php bin/build-zip.php
+
+      - name: Unpack the zip for the WordPress.org deploy
+        run: |
+          mkdir -p build
+          unzip -q "dist/${SLUG}-${{ steps.version.outputs.version }}.zip" -d build
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.zip
           generate_release_notes: true
+
+      - name: Deploy to WordPress.org
+        if: ${{ env.HAS_SVN == 'true' }}
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.SLUG }}
+          VERSION: ${{ steps.version.outputs.version }}
+          # Deploy exactly the files of the release zip.
+          BUILD_DIR: build/${{ env.SLUG }}
+          ASSETS_DIR: .wordpress-org
+
+      - name: WordPress.org deploy skipped
+        if: ${{ env.HAS_SVN != 'true' }}
+        run: echo "::notice::SVN_USERNAME / SVN_PASSWORD secrets are not set, so nothing was deployed to WordPress.org."
