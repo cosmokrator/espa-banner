@@ -18,7 +18,7 @@ class ESPA_Banner_Multilingual {
 	/**
 	 * String group / context shown in WPML String Translation and Polylang.
 	 */
-	const CONTEXT = 'ESPA Banner';
+	const CONTEXT = 'Banner for ESPA';
 
 	/**
 	 * Hooks the string registration.

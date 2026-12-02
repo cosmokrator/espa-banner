@@ -1,5 +1,5 @@
 /**
- * ESPA Banner - front-end behaviour (no dependencies).
+ * Banner for ESPA - front-end behaviour (no dependencies).
  *
  * - Close button and Escape key (when focus is inside the banner).
  * - Remembers the choice in sessionStorage (until the browser closes) or

@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       ESPA Banner
+ * Plugin Name:       Banner for ESPA
  * Plugin URI:        https://github.com/cosmokrator/espa-banner
  * Description:       Shows the mandatory ESPA / EU co-financing banners on your website, with links to the funded project's files. Accessible (WCAG 2.2 AA) and multilingual (WPML, Polylang).
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Sotirios Boutris
  * Author URI:        https://profiles.wordpress.org/perfectpixel/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       espa-banner
+ * Text Domain:       banner-for-espa
  * Domain Path:       /languages
  *
  * @package ESPA_Banner
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ESPA_BANNER_VERSION', '1.0.0' );
+define( 'ESPA_BANNER_VERSION', '1.0.1' );
 define( 'ESPA_BANNER_FILE', __FILE__ );
 define( 'ESPA_BANNER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ESPA_BANNER_URL', plugin_dir_url( __FILE__ ) );
@@ -37,7 +37,7 @@ require_once ESPA_BANNER_DIR . 'includes/class-espa-banner-frontend.php';
  */
 function espa_banner_load_textdomain() {
 	// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Bundled translations are needed for installs outside WordPress.org.
-	load_plugin_textdomain( 'espa-banner', false, dirname( plugin_basename( ESPA_BANNER_FILE ) ) . '/languages' );
+	load_plugin_textdomain( 'banner-for-espa', false, dirname( plugin_basename( ESPA_BANNER_FILE ) ) . '/languages' );
 }
 add_action( 'init', 'espa_banner_load_textdomain', 1 );
 

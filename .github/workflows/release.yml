@@ -25,7 +25,7 @@ jobs:
 
       - name: Check that the tag matches the plugin version
         run: |
-          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' espa-banner.php | awk '{print $NF}')
+          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' banner-for-espa.php | awk '{print $NF}')
           if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
             echo "Tag ${GITHUB_REF_NAME} does not match plugin version ${VERSION}" >&2
             exit 1

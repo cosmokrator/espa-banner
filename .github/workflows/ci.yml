@@ -45,5 +45,5 @@ jobs:
         if: matrix.php == '8.3'
         uses: actions/upload-artifact@v4
         with:
-          name: espa-banner-zip
+          name: banner-for-espa-zip
           path: dist/*.zip

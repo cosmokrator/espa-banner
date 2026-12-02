@@ -90,14 +90,14 @@ class ESPA_Banner_Settings {
 	 */
 	public static function positions() {
 		return array(
-			'top-left'      => __( 'Top left', 'espa-banner' ),
-			'top-center'    => __( 'Top center', 'espa-banner' ),
-			'top-right'     => __( 'Top right', 'espa-banner' ),
-			'center-left'   => __( 'Middle left', 'espa-banner' ),
-			'center-right'  => __( 'Middle right', 'espa-banner' ),
-			'bottom-left'   => __( 'Bottom left', 'espa-banner' ),
-			'bottom-center' => __( 'Bottom center', 'espa-banner' ),
-			'bottom-right'  => __( 'Bottom right', 'espa-banner' ),
+			'top-left'      => __( 'Top left', 'banner-for-espa' ),
+			'top-center'    => __( 'Top center', 'banner-for-espa' ),
+			'top-right'     => __( 'Top right', 'banner-for-espa' ),
+			'center-left'   => __( 'Middle left', 'banner-for-espa' ),
+			'center-right'  => __( 'Middle right', 'banner-for-espa' ),
+			'bottom-left'   => __( 'Bottom left', 'banner-for-espa' ),
+			'bottom-center' => __( 'Bottom center', 'banner-for-espa' ),
+			'bottom-right'  => __( 'Bottom right', 'banner-for-espa' ),
 		);
 	}
 
@@ -222,7 +222,7 @@ class ESPA_Banner_Settings {
 					'espa_banner_missing_image',
 					sprintf(
 						/* translators: %d: number of banners. */
-						_n( '%d banner has no image and will not be shown.', '%d banners have no image and will not be shown.', $missing_image, 'espa-banner' ),
+						_n( '%d banner has no image and will not be shown.', '%d banners have no image and will not be shown.', $missing_image, 'banner-for-espa' ),
 						$missing_image
 					),
 					'warning'
@@ -235,7 +235,7 @@ class ESPA_Banner_Settings {
 					'espa_banner_missing_alt',
 					sprintf(
 						/* translators: %d: number of banners. */
-						_n( '%d banner has no alternative text. Screen reader users need it to understand the banner.', '%d banners have no alternative text. Screen reader users need it to understand the banners.', $missing_alt, 'espa-banner' ),
+						_n( '%d banner has no alternative text. Screen reader users need it to understand the banner.', '%d banners have no alternative text. Screen reader users need it to understand the banners.', $missing_alt, 'banner-for-espa' ),
 						$missing_alt
 					),
 					'warning'
@@ -248,7 +248,7 @@ class ESPA_Banner_Settings {
 					'espa_banner_invalid_url',
 					sprintf(
 						/* translators: %d: number of banners. */
-						_n( '%d banner has a web address that is not valid and was removed. Use a full address that starts with https:// or http://.', '%d banners have a web address that is not valid and was removed. Use a full address that starts with https:// or http://.', $invalid_urls, 'espa-banner' ),
+						_n( '%d banner has a web address that is not valid and was removed. Use a full address that starts with https:// or http://.', '%d banners have a web address that is not valid and was removed. Use a full address that starts with https:// or http://.', $invalid_urls, 'banner-for-espa' ),
 						$invalid_urls
 					),
 					'error'
@@ -259,7 +259,7 @@ class ESPA_Banner_Settings {
 				add_settings_error(
 					self::OPTION,
 					'espa_banner_numbers_adjusted',
-					__( 'Some numbers were outside the allowed range and were changed to the nearest allowed value. Please check the display settings.', 'espa-banner' ),
+					__( 'Some numbers were outside the allowed range and were changed to the nearest allowed value. Please check the display settings.', 'banner-for-espa' ),
 					'warning'
 				);
 			}

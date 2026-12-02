@@ -1,5 +1,5 @@
 /**
- * ESPA Banner - settings page.
+ * Banner for ESPA - settings page.
  *
  * Banner list: add, remove, reorder (with buttons, keyboard friendly) and
  * Media Library pickers. Changes are announced to screen readers with wp.a11y.speak.

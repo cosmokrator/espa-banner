@@ -37,13 +37,13 @@ class ESPA_Banner_Frontend {
 	 * Registers the front-end stylesheet and script.
 	 */
 	public static function register_assets() {
-		if ( wp_style_is( 'espa-banner', 'registered' ) ) {
+		if ( wp_style_is( 'banner-for-espa', 'registered' ) ) {
 			return;
 		}
 
-		wp_register_style( 'espa-banner', ESPA_BANNER_URL . 'assets/css/espa-banner.css', array(), ESPA_BANNER_VERSION );
+		wp_register_style( 'banner-for-espa', ESPA_BANNER_URL . 'assets/css/espa-banner.css', array(), ESPA_BANNER_VERSION );
 		wp_register_script(
-			'espa-banner',
+			'banner-for-espa',
 			ESPA_BANNER_URL . 'assets/js/espa-banner.js',
 			array(),
 			ESPA_BANNER_VERSION,
@@ -61,8 +61,8 @@ class ESPA_Banner_Frontend {
 		self::register_assets();
 
 		if ( self::should_show_floating() ) {
-			wp_enqueue_style( 'espa-banner' );
-			wp_enqueue_script( 'espa-banner' );
+			wp_enqueue_style( 'banner-for-espa' );
+			wp_enqueue_script( 'banner-for-espa' );
 		}
 	}
 
@@ -149,7 +149,7 @@ class ESPA_Banner_Frontend {
 			'<aside id="espa-banner" class="%1$s" style="%2$s" aria-label="%3$s" data-espa-version="%4$s" data-espa-dismiss-days="%5$d">',
 			esc_attr( implode( ' ', $classes ) ),
 			esc_attr( $style ),
-			esc_attr__( 'ESPA co-financing', 'espa-banner' ),
+			esc_attr__( 'ESPA co-financing', 'banner-for-espa' ),
 			esc_attr( $version ),
 			(int) $settings['dismiss_days']
 		);
@@ -157,7 +157,7 @@ class ESPA_Banner_Frontend {
 		if ( $settings['dismissible'] ) {
 			printf(
 				'<button type="button" class="espa-banner__close" aria-label="%s"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 16 16"><path class="espa-banner__close-halo" d="M2.5 2.5l11 11M13.5 2.5l-11 11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path class="espa-banner__close-mark" d="M2.5 2.5l11 11M13.5 2.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>',
-				esc_attr__( 'Close the ESPA banner', 'espa-banner' )
+				esc_attr__( 'Close the ESPA banner', 'banner-for-espa' )
 			);
 		}
 
@@ -186,7 +186,7 @@ class ESPA_Banner_Frontend {
 		$settings = ESPA_Banner_Settings::get();
 
 		self::register_assets();
-		wp_enqueue_style( 'espa-banner' );
+		wp_enqueue_style( 'banner-for-espa' );
 
 		return sprintf(
 			'<div class="espa-banner espa-banner--inline" style="%1$s">%2$s</div>',
@@ -227,7 +227,7 @@ class ESPA_Banner_Frontend {
 			$alt = ESPA_Banner_Settings::attachment_alt( $banner['image_id'] );
 		}
 		if ( '' === $alt ) {
-			$alt = __( 'ESPA co-financing banner', 'espa-banner' );
+			$alt = __( 'ESPA co-financing banner', 'banner-for-espa' );
 		}
 
 		$attributes = array(
@@ -258,15 +258,15 @@ class ESPA_Banner_Frontend {
 			$hints[] = $link['size'];
 		}
 		if ( $banner['new_tab'] ) {
-			$hints[] = __( 'opens in a new tab', 'espa-banner' );
+			$hints[] = __( 'opens in a new tab', 'banner-for-espa' );
 		}
 
 		$hint = '';
 		if ( $hints ) {
 			$hint = sprintf(
 				/* translators: %s: link details, e.g. "PDF, 1.2 MB, opens in a new tab". */
-				__( '(%s)', 'espa-banner' ),
-				implode( _x( ', ', 'separator between link details', 'espa-banner' ), $hints )
+				__( '(%s)', 'banner-for-espa' ),
+				implode( _x( ', ', 'separator between link details', 'banner-for-espa' ), $hints )
 			);
 			$hint = ' <span class="espa-banner__sr">' . esc_html( $hint ) . '</span>';
 		}

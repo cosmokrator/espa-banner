@@ -17,8 +17,8 @@ function espa_banner_delete_site_options() {
 	if ( function_exists( 'icl_unregister_string' ) && is_array( $settings ) && ! empty( $settings['banners'] ) && is_array( $settings['banners'] ) ) {
 		foreach ( $settings['banners'] as $banner ) {
 			if ( is_array( $banner ) && ! empty( $banner['id'] ) && is_string( $banner['id'] ) ) {
-				icl_unregister_string( 'ESPA Banner', 'banner-' . $banner['id'] . '-alt' );
-				icl_unregister_string( 'ESPA Banner', 'banner-' . $banner['id'] . '-url' );
+				icl_unregister_string( 'Banner for ESPA', 'banner-' . $banner['id'] . '-alt' );
+				icl_unregister_string( 'Banner for ESPA', 'banner-' . $banner['id'] . '-url' );
 			}
 		}
 	}

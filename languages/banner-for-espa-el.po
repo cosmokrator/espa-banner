@@ -1,22 +1,22 @@
-# Greek translation of ESPA Banner.
+# Greek translation of Banner for ESPA.
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: ESPA Banner\n"
+"Project-Id-Version: Banner for ESPA\n"
 "Report-Msgid-Bugs-To: https://github.com/cosmokrator/espa-banner/issues\n"
-"PO-Revision-Date: 2026-12-02 09:29+0000\n"
+"PO-Revision-Date: 2026-12-02 10:01+0000\n"
 "Language-Team: Greek\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: espa-banner\n"
+"X-Domain: banner-for-espa\n"
 
 #. Plugin Name of the plugin
-#: includes/class-espa-banner-admin.php:44
-msgid "ESPA Banner"
-msgstr "ΕΣΠΑ Banner"
+#: includes/class-espa-banner-admin.php:70
+msgid "Banner for ESPA"
+msgstr "Banner για το ΕΣΠΑ"
 
 #. Plugin URI of the plugin
 msgid "https://github.com/cosmokrator/espa-banner"
@@ -34,233 +34,241 @@ msgstr ""
 msgid "https://profiles.wordpress.org/perfectpixel/"
 msgstr ""
 
-#: includes/class-espa-banner-admin.php:43
-msgid "ESPA Banner settings"
-msgstr "Ρυθμίσεις ΕΣΠΑ Banner"
+#: includes/class-espa-banner-admin.php:58
+msgid "The old \"ESPA Banner\" plugin (version 0.1) is still active, so visitors may see two banners. Its settings have been imported into Banner for ESPA. Please deactivate and delete the old plugin."
+msgstr "Το παλιό πρόσθετο «ESPA Banner» (έκδοση 0.1) είναι ακόμη ενεργό, οπότε οι επισκέπτες μπορεί να βλέπουν δύο banner. Οι ρυθμίσεις του έχουν μεταφερθεί στο Banner για το ΕΣΠΑ. Απενεργοποιήστε και διαγράψτε το παλιό πρόσθετο."
+
+#: includes/class-espa-banner-admin.php:60
+msgid "Go to Plugins"
+msgstr "Μετάβαση στα Πρόσθετα"
 
 #: includes/class-espa-banner-admin.php:69
+msgid "Banner for ESPA settings"
+msgstr "Ρυθμίσεις Banner για το ΕΣΠΑ"
+
+#: includes/class-espa-banner-admin.php:95
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
-#: includes/class-espa-banner-admin.php:84
+#: includes/class-espa-banner-admin.php:110
 msgid "Donate"
 msgstr "Δωρεά"
 
 #. translators: %d: banner number.
-#: includes/class-espa-banner-admin.php:110
-#: includes/class-espa-banner-admin.php:370
+#: includes/class-espa-banner-admin.php:136
+#: includes/class-espa-banner-admin.php:396
 #, php-format
 msgid "Banner %d"
 msgstr "Banner %d"
 
 #. translators: %d: banner number.
-#: includes/class-espa-banner-admin.php:111
+#: includes/class-espa-banner-admin.php:137
 msgid "Select banner image"
 msgstr "Επιλογή εικόνας banner"
 
 #. translators: %d: banner number.
-#: includes/class-espa-banner-admin.php:112
+#: includes/class-espa-banner-admin.php:138
 msgid "Use this image"
 msgstr "Χρήση αυτής της εικόνας"
 
-#: includes/class-espa-banner-admin.php:113
-#: includes/class-espa-banner-admin.php:417
+#: includes/class-espa-banner-admin.php:139
+#: includes/class-espa-banner-admin.php:443
 msgid "Select file"
 msgstr "Επιλογή αρχείου"
 
-#: includes/class-espa-banner-admin.php:114
+#: includes/class-espa-banner-admin.php:140
 msgid "Use this file"
 msgstr "Χρήση αυτού του αρχείου"
 
-#: includes/class-espa-banner-admin.php:115
-#: includes/class-espa-banner-admin.php:416
+#: includes/class-espa-banner-admin.php:141
+#: includes/class-espa-banner-admin.php:442
 msgid "No file selected."
 msgstr "Δεν έχει επιλεγεί αρχείο."
 
 #. translators: %s: image alternative text.
-#: includes/class-espa-banner-admin.php:117
-#: includes/class-espa-banner-admin.php:356
+#: includes/class-espa-banner-admin.php:143
+#: includes/class-espa-banner-admin.php:382
 #, php-format
 msgid "Preview: %s"
 msgstr "Προεπισκόπηση: %s"
 
 #. translators: %s: image alternative text or file name.
-#: includes/class-espa-banner-admin.php:118
+#: includes/class-espa-banner-admin.php:144
 msgid "Image selected."
 msgstr "Η εικόνα επιλέχθηκε."
 
 #. translators: %s: image alternative text or file name.
-#: includes/class-espa-banner-admin.php:119
+#: includes/class-espa-banner-admin.php:145
 msgid "Image removed."
 msgstr "Η εικόνα αφαιρέθηκε."
 
 #. translators: %s: file name.
-#: includes/class-espa-banner-admin.php:121
+#: includes/class-espa-banner-admin.php:147
 #, php-format
 msgid "File selected: %s"
 msgstr "Επιλέχθηκε το αρχείο: %s"
 
 #. translators: %s: file name.
-#: includes/class-espa-banner-admin.php:122
+#: includes/class-espa-banner-admin.php:148
 msgid "File removed."
 msgstr "Το αρχείο αφαιρέθηκε."
 
 #. translators: %d: banner number.
-#: includes/class-espa-banner-admin.php:124
+#: includes/class-espa-banner-admin.php:150
 #, php-format
 msgid "Banner %d added."
 msgstr "Προστέθηκε το banner %d."
 
 #. translators: %d: banner number.
-#: includes/class-espa-banner-admin.php:125
+#: includes/class-espa-banner-admin.php:151
 msgid "Banner removed."
 msgstr "Το banner αφαιρέθηκε."
 
 #. translators: %d: new position of the banner.
-#: includes/class-espa-banner-admin.php:127
+#: includes/class-espa-banner-admin.php:153
 #, php-format
 msgid "Banner moved to position %d."
 msgstr "Το banner μετακινήθηκε στη θέση %d."
 
 #. translators: %d: new position of the banner.
-#: includes/class-espa-banner-admin.php:128
+#: includes/class-espa-banner-admin.php:154
 msgid "This banner is already first."
 msgstr "Αυτό το banner είναι ήδη πρώτο."
 
 #. translators: %d: new position of the banner.
-#: includes/class-espa-banner-admin.php:129
+#: includes/class-espa-banner-admin.php:155
 msgid "This banner is already last."
 msgstr "Αυτό το banner είναι ήδη τελευταίο."
 
-#: includes/class-espa-banner-admin.php:154
+#: includes/class-espa-banner-admin.php:180
 msgid "Banners"
 msgstr "Banner"
 
-#: includes/class-espa-banner-admin.php:156
+#: includes/class-espa-banner-admin.php:182
 msgid "Add the banners required by your ESPA programme. They are shown one under the other, in this order."
 msgstr "Προσθέστε τα banner που απαιτεί το πρόγραμμα ΕΣΠΑ σας. Εμφανίζονται το ένα κάτω από το άλλο, με αυτή τη σειρά."
 
-#: includes/class-espa-banner-admin.php:158
+#: includes/class-espa-banner-admin.php:184
 msgid "You can show each banner in all languages or in one language only."
 msgstr "Μπορείτε να εμφανίζετε κάθε banner σε όλες τις γλώσσες ή μόνο σε μία."
 
-#: includes/class-espa-banner-admin.php:172
+#: includes/class-espa-banner-admin.php:198
 msgid "Add banner"
 msgstr "Προσθήκη banner"
 
-#: includes/class-espa-banner-admin.php:180
+#: includes/class-espa-banner-admin.php:206
 msgid "Floating banner"
 msgstr "Αιωρούμενο banner"
 
-#: includes/class-espa-banner-admin.php:183
+#: includes/class-espa-banner-admin.php:209
 msgid "Visibility"
 msgstr "Εμφάνιση"
 
-#: includes/class-espa-banner-admin.php:187
+#: includes/class-espa-banner-admin.php:213
 msgid "Show the floating banner on the website"
 msgstr "Εμφάνιση του αιωρούμενου banner στην ιστοσελίδα"
 
-#: includes/class-espa-banner-admin.php:192
-#: includes/class-espa-banner-admin.php:195
+#: includes/class-espa-banner-admin.php:218
+#: includes/class-espa-banner-admin.php:221
 msgid "Pages"
 msgstr "Σελίδες"
 
-#: includes/class-espa-banner-admin.php:198
+#: includes/class-espa-banner-admin.php:224
 msgid "Every page"
 msgstr "Όλες οι σελίδες"
 
-#: includes/class-espa-banner-admin.php:202
+#: includes/class-espa-banner-admin.php:228
 msgid "Home page only"
 msgstr "Μόνο η αρχική σελίδα"
 
-#: includes/class-espa-banner-admin.php:208
+#: includes/class-espa-banner-admin.php:234
 msgid "Position"
 msgstr "Θέση"
 
-#: includes/class-espa-banner-admin.php:218
+#: includes/class-espa-banner-admin.php:244
 msgid "Distance from the screen edge"
 msgstr "Απόσταση από την άκρη της οθόνης"
 
-#: includes/class-espa-banner-admin.php:218
+#: includes/class-espa-banner-admin.php:244
 msgid "In pixels."
 msgstr "Σε pixel."
 
-#: includes/class-espa-banner-admin.php:219
+#: includes/class-espa-banner-admin.php:245
 msgid "Maximum width"
 msgstr "Μέγιστο πλάτος"
 
-#: includes/class-espa-banner-admin.php:219
+#: includes/class-espa-banner-admin.php:245
 msgid "In pixels. Also used by the [espa_banner] shortcode."
 msgstr "Σε pixel. Χρησιμοποιείται και από το shortcode [espa_banner]."
 
-#: includes/class-espa-banner-admin.php:220
+#: includes/class-espa-banner-admin.php:246
 msgid "Maximum width on phones"
 msgstr "Μέγιστο πλάτος σε κινητά"
 
-#: includes/class-espa-banner-admin.php:220
+#: includes/class-espa-banner-admin.php:246
 msgid "In pixels, for screens up to 600 pixels wide. Keep it small so the banner does not cover the content."
 msgstr "Σε pixel, για οθόνες πλάτους έως 600 pixel. Κρατήστε το μικρό ώστε το banner να μην καλύπτει το περιεχόμενο."
 
-#: includes/class-espa-banner-admin.php:221
+#: includes/class-espa-banner-admin.php:247
 msgid "Layer order (z-index)"
 msgstr "Σειρά επιπέδου (z-index)"
 
-#: includes/class-espa-banner-admin.php:221
+#: includes/class-espa-banner-admin.php:247
 msgid "Higher numbers are shown on top of other content. The default, 9990, keeps the banner below cookie consent banners such as Complianz. Raise it only if your theme covers the banner."
 msgstr "Οι μεγαλύτεροι αριθμοί εμφανίζονται πάνω από το υπόλοιπο περιεχόμενο. Η προεπιλογή, 9990, κρατά το banner κάτω από τα banner συναίνεσης cookies, όπως του Complianz. Αυξήστε την μόνο αν το θέμα σας καλύπτει το banner."
 
-#: includes/class-espa-banner-admin.php:225
+#: includes/class-espa-banner-admin.php:251
 msgid "Closing the banner"
 msgstr "Κλείσιμο του banner"
 
-#: includes/class-espa-banner-admin.php:228
+#: includes/class-espa-banner-admin.php:254
 msgid "Close button"
 msgstr "Κουμπί κλεισίματος"
 
-#: includes/class-espa-banner-admin.php:232
+#: includes/class-espa-banner-admin.php:258
 msgid "Let visitors close the floating banner"
 msgstr "Οι επισκέπτες μπορούν να κλείσουν το αιωρούμενο banner"
 
-#: includes/class-espa-banner-admin.php:235
+#: includes/class-espa-banner-admin.php:261
 msgid "Recommended for accessibility: a banner that cannot be closed may cover content. Check your programme's publicity rules before turning it off."
 msgstr "Συνιστάται για την προσβασιμότητα: ένα banner που δεν κλείνει μπορεί να καλύπτει περιεχόμενο. Ελέγξτε τους κανόνες δημοσιότητας του προγράμματός σας πριν το απενεργοποιήσετε."
 
-#: includes/class-espa-banner-admin.php:240
+#: includes/class-espa-banner-admin.php:266
 msgid "Keep it closed for"
 msgstr "Να παραμένει κλειστό για"
 
-#: includes/class-espa-banner-admin.php:240
+#: includes/class-espa-banner-admin.php:266
 msgid "Days. 0 means until the visitor closes the browser."
 msgstr "Ημέρες. Το 0 σημαίνει μέχρι ο επισκέπτης να κλείσει το πρόγραμμα περιήγησης."
 
-#: includes/class-espa-banner-admin.php:244
+#: includes/class-espa-banner-admin.php:270
 msgid "Shortcode"
 msgstr "Shortcode"
 
 #. translators: %s: the shortcode.
-#: includes/class-espa-banner-admin.php:249
+#: includes/class-espa-banner-admin.php:275
 #, php-format
 msgid "To show the banners inside a page, for example on a page that describes the funded project, add the shortcode %s."
 msgstr "Για να εμφανίσετε τα banner μέσα σε μια σελίδα, για παράδειγμα σε μια σελίδα που περιγράφει το χρηματοδοτούμενο έργο, προσθέστε το shortcode %s."
 
-#: includes/class-espa-banner-admin.php:260
+#: includes/class-espa-banner-admin.php:286
 msgid "Support this plugin"
 msgstr "Υποστηρίξτε αυτό το plugin"
 
-#: includes/class-espa-banner-admin.php:261
-msgid "ESPA Banner is free and open source. If it saves you time, you can buy me a coffee."
-msgstr "Το ΕΣΠΑ Banner είναι δωρεάν και ανοιχτού κώδικα. Αν σας γλιτώνει χρόνο, μπορείτε να με κεράσετε έναν καφέ."
+#: includes/class-espa-banner-admin.php:287
+msgid "Banner for ESPA is free and open source. If it saves you time, you can buy me a coffee."
+msgstr "Το Banner για το ΕΣΠΑ είναι δωρεάν και ανοιχτού κώδικα. Αν σας γλιτώνει χρόνο, μπορείτε να με κεράσετε έναν καφέ."
 
-#: includes/class-espa-banner-admin.php:265
+#: includes/class-espa-banner-admin.php:291
 msgid "Buy me a coffee"
 msgstr "Κέρασέ με ένα καφέ"
 
-#: includes/class-espa-banner-admin.php:266
+#: includes/class-espa-banner-admin.php:292
 msgid "(opens in a new tab)"
 msgstr "(ανοίγει σε νέα καρτέλα)"
 
 #. translators: %d: number of banners.
-#: includes/class-espa-banner-admin.php:305
+#: includes/class-espa-banner-admin.php:331
 #: includes/class-espa-banner-settings.php:238
 #, php-format
 msgid "%d banner has no alternative text. Screen reader users need it to understand the banner."
@@ -269,83 +277,83 @@ msgstr[0] "%d banner δεν έχει εναλλακτικό κείμενο. Οι
 msgstr[1] "%d banner δεν έχουν εναλλακτικό κείμενο. Οι χρήστες αναγνώστη οθόνης το χρειάζονται για να καταλάβουν τα banner."
 
 #. translators: %s: image alternative text.
-#: includes/class-espa-banner-admin.php:356
+#: includes/class-espa-banner-admin.php:382
 msgid "Preview of the banner image"
 msgstr "Προεπισκόπηση της εικόνας του banner"
 
-#: includes/class-espa-banner-admin.php:378
+#: includes/class-espa-banner-admin.php:404
 msgid "Image"
 msgstr "Εικόνα"
 
-#: includes/class-espa-banner-admin.php:382
+#: includes/class-espa-banner-admin.php:408
 msgid "No image selected."
 msgstr "Δεν έχει επιλεγεί εικόνα."
 
-#: includes/class-espa-banner-admin.php:383
+#: includes/class-espa-banner-admin.php:409
 msgid "Select image"
 msgstr "Επιλογή εικόνας"
 
-#: includes/class-espa-banner-admin.php:384
+#: includes/class-espa-banner-admin.php:410
 msgid "Remove image"
 msgstr "Αφαίρεση εικόνας"
 
-#: includes/class-espa-banner-admin.php:389
+#: includes/class-espa-banner-admin.php:415
 msgid "Alternative text"
 msgstr "Εναλλακτικό κείμενο"
 
-#: includes/class-espa-banner-admin.php:393
+#: includes/class-espa-banner-admin.php:419
 msgid "Write the text shown in the banner, e.g. the programme, the funds and \"Co-financed by Greece and the European Union\". Leave empty to use the alternative text of the image in the Media Library."
 msgstr "Γράψτε το κείμενο που εμφανίζεται στο banner, π.χ. το πρόγραμμα, τα ταμεία και «Με τη συγχρηματοδότηση της Ελλάδας και της Ευρωπαϊκής Ένωσης». Αφήστε το κενό για να χρησιμοποιηθεί το εναλλακτικό κείμενο της εικόνας από τη Βιβλιοθήκη πολυμέσων."
 
-#: includes/class-espa-banner-admin.php:399
+#: includes/class-espa-banner-admin.php:425
 msgid "Link"
 msgstr "Σύνδεσμος"
 
-#: includes/class-espa-banner-admin.php:403
+#: includes/class-espa-banner-admin.php:429
 msgid "File from the Media Library"
 msgstr "Αρχείο από τη Βιβλιοθήκη πολυμέσων"
 
-#: includes/class-espa-banner-admin.php:407
+#: includes/class-espa-banner-admin.php:433
 msgid "Web address (URL)"
 msgstr "Διεύθυνση ιστού (URL)"
 
-#: includes/class-espa-banner-admin.php:413
+#: includes/class-espa-banner-admin.php:439
 msgid "File"
 msgstr "Αρχείο"
 
-#: includes/class-espa-banner-admin.php:418
+#: includes/class-espa-banner-admin.php:444
 msgid "Remove file"
 msgstr "Αφαίρεση αρχείου"
 
-#: includes/class-espa-banner-admin.php:419
+#: includes/class-espa-banner-admin.php:445
 msgid "Usually the PDF that describes the funded project. Make sure the PDF itself is accessible."
 msgstr "Συνήθως το PDF που περιγράφει το χρηματοδοτούμενο έργο. Βεβαιωθείτε ότι και το ίδιο το PDF είναι προσβάσιμο."
 
-#: includes/class-espa-banner-admin.php:424
+#: includes/class-espa-banner-admin.php:450
 msgid "URL"
 msgstr "URL"
 
-#: includes/class-espa-banner-admin.php:434
+#: includes/class-espa-banner-admin.php:460
 msgid "Open the link in a new tab"
 msgstr "Άνοιγμα του συνδέσμου σε νέα καρτέλα"
 
-#: includes/class-espa-banner-admin.php:440
+#: includes/class-espa-banner-admin.php:466
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: includes/class-espa-banner-admin.php:443
+#: includes/class-espa-banner-admin.php:469
 msgid "All languages"
 msgstr "Όλες οι γλώσσες"
 
-#: includes/class-espa-banner-admin.php:455
+#: includes/class-espa-banner-admin.php:481
 msgid "Move up"
 msgstr "Μετακίνηση πάνω"
 
-#: includes/class-espa-banner-admin.php:456
+#: includes/class-espa-banner-admin.php:482
 msgid "Move down"
 msgstr "Μετακίνηση κάτω"
 
-#: includes/class-espa-banner-admin.php:457
+#: includes/class-espa-banner-admin.php:483
 msgid "Remove banner"
 msgstr "Αφαίρεση banner"
 

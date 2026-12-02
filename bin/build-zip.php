@@ -1,6 +1,6 @@
 <?php
 /**
- * Builds the installable plugin zip: dist/espa-banner-<version>.zip
+ * Builds the installable plugin zip: dist/banner-for-espa-<version>.zip
  *
  * Files listed in .distignore are left out. Works with the zip extension
  * (ZipArchive) or, when it is missing, with the built-in Phar extension.
@@ -15,7 +15,7 @@ if ( 'cli' !== PHP_SAPI ) {
 }
 
 $root = dirname( __DIR__ );
-$slug = 'espa-banner';
+$slug = 'banner-for-espa';
 
 $main = file_get_contents( $root . '/' . $slug . '.php' );
 if ( ! preg_match( '/^\s*\*\s*Version:\s*(\S+)/m', $main, $match ) ) {
