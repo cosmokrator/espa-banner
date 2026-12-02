@@ -9,15 +9,53 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show the mandatory ESPA / EU co-financing banners on your site: accessible (WCAG 2.2 AA), multilingual, linked to files from your Media Library.
+Τα υποχρεωτικά banner ΕΣΠΑ στην ιστοσελίδα σας: προσβάσιμα (WCAG 2.2 AA), πολύγλωσσα, με σύνδεσμο σε PDF ή URL. The mandatory ESPA banners.
 
 == Description ==
+
+= Ελληνικά =
+
+Οι επιχειρήσεις που χρηματοδοτούνται από το ΕΣΠΑ πρέπει να εμφανίζουν στην ιστοσελίδα τους το banner δημοσιότητας του προγράμματος, συνήθως με σύνδεσμο προς το PDF που περιγράφει το χρηματοδοτούμενο έργο.
+
+Το ΕΣΠΑ Banner εμφανίζει αυτό το banner σε ένα μικρό αιωρούμενο πλαίσιο, στη γωνία που θα επιλέξετε, χωρίς κώδικα και χωρίς άλλα πρόσθετα.
+
+**Δυνατότητες**
+
+* **Πολλά banner μαζί**, το ένα κάτω από το άλλο, με τη σειρά που θέλετε.
+* **Κάθε banner έχει δικό του σύνδεσμο**: σε αρχείο από τη Βιβλιοθήκη πολυμέσων (π.χ. το PDF του έργου) ή σε οποιαδήποτε διεύθυνση ιστού.
+* **8 θέσεις**: κάθε γωνία, η μέση αριστερά ή δεξιά, ή το κέντρο πάνω ή κάτω.
+* **Συνεργάζεται με τα banner cookies**: από προεπιλογή το banner ΕΣΠΑ εμφανίζεται κάτω από τα banner συναίνεσης, όπως του Complianz. Η σειρά επιπέδου (z-index) αλλάζει από τις ρυθμίσεις.
+* **Προσβάσιμο (WCAG 2.2 AA)**: εναλλακτικό κείμενο για κάθε banner, πραγματικό κουμπί κλεισίματος που λειτουργεί με το πληκτρολόγιο και το πλήκτρο Esc, ορατή εστίαση, ανακοίνωση τύπου αρχείου, μεγέθους και «ανοίγει σε νέα καρτέλα» στους αναγνώστες οθόνης, υποστήριξη υψηλής αντίθεσης και μεγέθυνσης. Το banner δεν κρύβει ποτέ το στοιχείο που έχει την εστίαση.
+* **Για κινητά**: ξεχωριστό μέγιστο πλάτος για κινητά, και τα banner χωράνε πάντα στην οθόνη.
+* **Πολύγλωσσο**: πλήρης ελληνική μετάφραση, υποστήριξη WPML και Polylang. Κάθε banner μπορεί να εμφανίζεται σε όλες τις γλώσσες ή σε μία, και το εναλλακτικό κείμενο και οι διευθύνσεις μεταφράζονται.
+* **Λειτουργεί με cache σελίδων**: το κλείσιμο του banner αποθηκεύεται στον browser, χωρίς cookies.
+* **Shortcode** `[espa_banner]` για να εμφανίσετε τα ίδια banner μέσα σε μια σελίδα, π.χ. στη σελίδα που περιγράφει το έργο.
+* **Ελαφρύ**: χωρίς jQuery στην ιστοσελίδα, και τα αρχεία φορτώνουν μόνο όπου εμφανίζεται το banner.
+
+**Προσβασιμότητα**
+
+Το πρόσθετο και η σελίδα ρυθμίσεών του έχουν φτιαχτεί για να πληρούν το WCAG 2.2 επιπέδου AA. Δύο πράγματα εξαρτώνται από εσάς:
+
+* να γράψετε εναλλακτικό κείμενο που επαναλαμβάνει το κείμενο της εικόνας κάθε banner, και
+* να ανεβάσετε προσβάσιμα (tagged) αρχεία PDF.
+
+**Εγκατάσταση**
+
+1. Εγκαταστήστε το πρόσθετο από **Πρόσθετα > Προσθήκη νέου** ή ανεβάστε το zip από **Πρόσθετα > Προσθήκη νέου > Μεταφόρτωση πρόσθετου**.
+2. Ενεργοποιήστε το.
+3. Πηγαίνετε στις **Ρυθμίσεις > ΕΣΠΑ Banner**.
+4. Πατήστε **Προσθήκη banner**, επιλέξτε την εικόνα, γράψτε το εναλλακτικό κείμενο και επιλέξτε το αρχείο ή τη διεύθυνση του συνδέσμου.
+5. Επιλέξτε τη θέση και αποθηκεύστε.
+
+Αν χρησιμοποιούσατε την έκδοση 0.1, οι ρυθμίσεις σας μεταφέρονται αυτόματα και δεν χρειάζεστε πλέον το Redux Framework.
+
+= English =
 
 Businesses funded by ESPA (the Greek Partnership Agreement for EU funds, "ΕΣΠΑ") must show the programme's publicity banner on their website, usually linked to a PDF that describes the funded project.
 
 ESPA Banner adds that banner as a small floating box in the corner of your choice, with no coding and no other plugins needed.
 
-= Features =
+**Features**
 
 * **Several banners at once**, shown one under the other, in the order you choose.
 * **Each banner links to a file from your Media Library** (for example the project PDF) **or to any web address**.
@@ -30,18 +68,20 @@ ESPA Banner adds that banner as a small floating box in the corner of your choic
 * **Shortcode** `[espa_banner]` to show the same banners inside any page, for example on a page about the funded project.
 * Lightweight: no jQuery on the front end, and the files load only on pages that show the banner.
 
-= Accessibility =
+**Accessibility**
 
 The plugin's own output and settings page are built to meet WCAG 2.2 level AA. Two things depend on you:
 
 * write alternative text that repeats the text shown in each banner image, and
 * upload accessible (tagged) PDF files.
 
-= Development =
+**Development / Ανάπτυξη**
 
 The source code, issue tracker and release zips are on [GitHub](https://github.com/cosmokrator/espa-banner).
 
 == Installation ==
+
+Οδηγίες στα ελληνικά υπάρχουν στην Περιγραφή, παραπάνω.
 
 1. Install the plugin from **Plugins > Add New**, or upload the zip from **Plugins > Add New > Upload Plugin**.
 2. Activate it.
@@ -83,10 +123,10 @@ Yes, with the `espa_banner_show_floating` filter:
 
 == Screenshots ==
 
-1. Settings > ESPA Banner: add banners, write their alternative text and link each one to a Media Library file or a web address.
-2. Display settings: position, distance from the edge, maximum width on desktop and phones, layer order, and closing options.
-3. The floating banner on a website, with its close button.
-4. The banner on a phone.
+1. Ρυθμίσεις > ΕΣΠΑ Banner: προσθήκη banner, εναλλακτικό κείμενο και σύνδεσμος σε αρχείο ή URL. / Settings > ESPA Banner: add banners, write their alternative text and link each one to a Media Library file or a web address.
+2. Ρυθμίσεις εμφάνισης και κλεισίματος. / Display settings: position, distance from the edge, maximum width on desktop and phones, layer order, and closing options.
+3. Το αιωρούμενο banner σε μια ιστοσελίδα. / The floating banner on a website, with its close button.
+4. Το banner σε κινητό. / The banner on a phone.
 
 == Changelog ==
 
